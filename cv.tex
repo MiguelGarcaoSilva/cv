@@ -6,127 +6,45 @@
 \usepackage{xunicode,xltxtra,url,parskip} 	%other packages for formatting
 \RequirePackage{color,graphicx}
 \usepackage[usenames,dvipsnames]{xcolor}
-%\usepackage[big]{layaureo} 				%better formatting of the A4 page
-% an alternative to Layaureo can be ** \usepackage{fullpage} **
 \usepackage[cm]{fullpage}
 
 \usepackage[inline]{enumitem}
 
-\usepackage{supertabular} 				%for Grades
 \usepackage{titlesec}					%custom \section
 
 %Setup hyperref package, and colours for links
 \usepackage{hyperref}
 \definecolor{linkcolour}{rgb}{0,0.2,0.6}
-\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour, linkcolor=linkcolour}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour, linkcolor=linkcolour,
+  pdftitle={Miguel Garcao Silva - CV},
+  pdfauthor={Miguel Garcao Silva}}
 
-\usepackage{multicol}
-\usepackage{tabularx} % For enhanced tabular environments
-\usepackage{booktabs}
 \usepackage{comment}
-\usepackage{enumitem}
-
-
 
 %FONTS
 \defaultfontfeatures{Mapping=tex-text}
 
-
-
-%\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-
-\usepackage{titlesec}
-
 % Define a very light gray color
 \definecolor{LightGray}{RGB}{235, 235, 235}
 
-
-
-
-  
 % Modify section title format
 \titleformat{\section}
   {\Large\scshape\raggedright} % Font style
   {} % No numbering
   {0em} % Spacing
   {\rlap{\color{LightGray}\rule[-0.1cm]{\linewidth}{0.5cm}}\hspace{0em}} % Background bar and small padding
-  %[\titlerule] % Optional bottom rule
 
-\titlespacing{\section}{0pt}{10pt}{2pt}
+\titlespacing{\section}{0pt}{10pt}{4pt}
 
-
-
-
-%Tweak a bit the top margin
-%\addtolength{\voffset}{-1.3cm}
-
-%Italian hyphenation for the word: ''corporations''
-\hyphenation{im-pre-se}
-
-\newcommand{\tabitem}{~~\llap{\textbullet}~~}
-
-%-------------WATERMARK TEST [**not part of a CV**]---------------
-\usepackage[absolute]{textpos}
-
-\setlength{\TPHorizModule}{30mm}
-\setlength{\TPVertModule}{\TPHorizModule}
-\textblockorigin{2mm}{0.65\paperheight}
 \setlength{\parindent}{0pt}
 
+\definecolor{StrongGray}{RGB}{20, 20, 20}
 
-%--------------------BIBLIOGRAPHY----------------------
-\usepackage[backend=biber,
-           bibstyle=numeric,
-           sorting=none,
-           sortcites=true,
-           natbib=true,
-           defernumbers=true,
-           maxbibnames=99,
-           giveninits=true,
-           uniquename=false]{biblatex}
+% Experience/Education entry: title line with right-aligned dates.
+% Single-column on purpose — ATS parsers read tables out of order.
+\newcommand{\entrydates}[1]{\hfill \textsc{#1}\par}
 
-\defbibheading{bibintoc}{%
-  \noindent
-  {\rlap{\color{LightGray}\rule[-0.1cm]{\linewidth}{0.5cm}}\hspace{0em}} % Background bar and small padding
-  {\Large\scshape\raggedright Scientific Publications} % Title text
-  \par\vspace{0pt} % Space before rule
-  %\titlerule % Bottom rule
-  \par\medskip % Space below title
-  \addcontentsline{toc}{section}{Publications} % Add to TOC if needed
-}
-% \addbibresource{papers} 
-\addbibresource{papers.bib}
-
-
-
-
-% corresponding
-\renewcommand*{\mkbibnamegiven}[1]{%
-\ifitemannotation{highlight}%
-{\textbf{M.G Silva}}%
-{#1}%
-}
-\renewcommand*{\mkbibnamefamily}[1]{%
-\ifitemannotation{highlight}%
-  {\hspace{-3pt}}%  %%% <-- space between MM * or dagger (not very elegant...)
-  {#1}%
-\ifitemannotation{first}%
-  {\textsuperscript{*}}%
-  {}%
-\ifitemannotation{corresponding}%
-  {$^\dagger$}%
-  {}%
-}%%
-
-
-% Bold title of papers
-\DeclareFieldFormat[inproceedings]{title}{\mkbibbold{#1}}
-
-  % Adjust vertical space between bibliography items
-\setlength{\bibitemsep}{0.5\baselineskip} % Modify the length as needed
-
-
-\definecolor{StrongGray}{RGB}{20, 20, 20} 
+\newcommand{\cvbullets}{\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=3pt, partopsep=0pt]}
 
 
 %--------------------BEGIN DOCUMENT----------------------
@@ -136,221 +54,118 @@
 
 \pagestyle{empty} % non-numbered pages
 
-\font\fb=''[cmr10]'' %for use with \LaTeX command
-
 %--------------------TITLE-------------
 \par{\centering
 		{\Huge Miguel \textsc{G. Silva}
-	}\medskip\par}
+	}\smallskip\par
+	{\textsc{Lisbon, Portugal}}\par}
 
-%\smash{\includegraphics[width=3cm]{id.png}}
-%--------------------SECTIONS-----------------------------------
-%Section: Personal Data
-%\section{Personal Data}
-
+%--------------------CONTACT-------------
 \begin{center}
-\href{mailto:miguelgarcaosilva@gmail.com}{miguelgarcaosilva@gmail.com} \enspace $\bullet$ \enspace
-\href{https://www.linkedin.com/in/miguelgarcaosilva/}{LinkedIn} \enspace $\bullet$ \enspace
-\href{https://github.com/miguelgarcaosilva}{GitHub} \enspace $\bullet$ \enspace
-\href{https://scholar.google.com/citations?user=d2wE68gAAAAJ}{Google Scholar}
+{\small
+\href{mailto:miguelgarcaosilva@gmail.com}{miguelgarcaosilva@gmail.com} \,$\bullet$\,
+\href{https://www.linkedin.com/in/miguelgarcaosilva/}{linkedin.com/in/miguelgarcaosilva} \,$\bullet$\,
+\href{https://github.com/miguelgarcaosilva}{github.com/miguelgarcaosilva} \,$\bullet$\,
+\href{https://scholar.google.com/citations?user=d2wE68gAAAAJ}{Google Scholar}}
 \end{center}
 \medskip
 
-% About me
+%--------------------SUMMARY-------------
 \section{Summary}
 
-PhD researcher and applied AI scientist. I take hard modeling problems (e.g., neural surrogates for physics simulation, multi-objective constrained optimization over engineered products) from formulation to production. Background in time-series modeling, pattern discovery, and interpretable ML, with first-author publications in Q1 journals.
+% Default: Applied/ML Scientist positioning.
+% For DS-heavy postings, swap in the variant below and mirror the posting's keywords.
+Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take hard modeling problems from formulation to production, most recently an AI pipeline that cut a manufacturer's 16-week, €10k design cycle to 1 day. Background in time-series modeling, pattern discovery, and interpretable ML, with first-author publications in Q1 journals.
 
+% DS variant:
+% Applied AI Scientist at DareData Engineering; PhD in Computer Science. I turn large, messy datasets into deployed models and actionable insight, most recently an AI pipeline that cut a manufacturer's 16-week, €10k design cycle to 1 day. Background in time-series modeling, statistical hypothesis testing, and interpretable ML, with first-author publications in Q1 journals.
 
-%My work focuses on developing scalable machine learning solutions for behavioral, mobility, and utility data. I specialize in time series modeling, pattern discovery, and interpretable ML, with an emphasis on translating complex data into actionable insights. Driven by impact, technical rigor, and continuous learning.
-
-%Data scientist and PhD researcher with experience developing scalable machine learning solutions for behavioral, mobility, and utility data. Specialized in time series modeling, pattern discovery, and interpretable ML. Driven by impact, technical rigor, and continuous learning.
-
-%Data scientist and PhD researcher applying machine learning to real-world time series and behavioral data. Experienced in uncovering actionable insights from large, complex datasets and deploying interpretable models for forecasting, anomaly detection, and pattern mining. Passionate about translating data into impact at scale.
-
-
-%Data scientist and PhD researcher focused on pattern recognition and machine learning for time series analysis. My work combines technical expertise with a commitment to interpretability and real-world impact, translating complex data into solutions that are not just accurate, but actionable.
-
-
-
-
-
-%Section: Work Experience
+%--------------------WORK EXPERIENCE-------------
 \section{Work Experience}
-\renewcommand{\arraystretch}{1.05}
 
-\begin{tabularx}{\linewidth}{r|X}
-
-\textsc{2025 --} & \textbf{Applied AI Scientist} at \textsc{DareData Engineering} \\
-\textsc{Present} &
-\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt, partopsep=0pt]
+\textbf{Applied AI Scientist} at \textsc{DareData Engineering} \entrydates{2025 -- Present}
+\cvbullets
   \item Co-led the design of a production AI pipeline that automates custom cable design for a global automotive cable manufacturer, replacing a 16-week / $\sim$€10k physical prototype-and-lab cycle with a 1-day / $\sim$€1.8k software workflow ($\sim$80$\times$ faster, 5--10$\times$ cheaper per RFP).
   \item Formulated the surrogate-modeling layer: a Graph Neural Network with calibrated uncertainty, trained on multiphysics simulation history, turning hours of physics solves into millisecond inference.
-  \item Designed the multi-objective constrained optimization over a mixed continuous/discrete design space (material $\times$ geometry $\times$ stack), balancing cost and performance under regulatory and manufacturability constraints. Calls the surrogate as a fast oracle, routing survivors to FEM validation.
-  \item Designed the agent architecture for the LLM engineer assistant (OpenAI SDK): the specialist agents it can call (generation, simulation, optimization, proposal), the tools each exposes, and how the orchestrator routes intent.
-\end{itemize} \\
-& \\[-6pt]
+  \item Designed the multi-objective constrained optimization over a mixed continuous/discrete design space (material $\times$ geometry $\times$ stack), balancing cost and performance under regulatory and manufacturability constraints; the surrogate acts as a fast oracle so only top candidates reach costly FEM validation.
+  \item Designed the agent architecture for the LLM engineer assistant (OpenAI SDK), with specialist agents for generation, simulation, optimization, and proposal writing, letting engineers drive the full pipeline in natural language.
+\end{itemize}
 
-\textsc{2021 --} & \textbf{Doctoral Researcher} at \textsc{LASIGE \& INESC-ID} \\
-\textsc{2026} & 
-\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt, partopsep=0pt]
-  \item  Analyzed smart meter data from 2,170 households using biclustering, uncovering statistically significant and actionable local water consumption patterns inaccessible to traditional clustering methods.
-  \item Developed a scalable methodology to extract  population density patterns from mobile phone data (3,743 cells) across Lisbon, uncovering multi-level seasonality and emerging urban trends.% to support data-driven city planning.
-  \item Mined motifs in multivariate time series; built \texttt{msig} to evaluate their statistical significance.
-\end{itemize} \\
-& \\[-6pt]
+\medskip
+\textbf{Doctoral Researcher} at \textsc{LASIGE \& INESC-ID} \entrydates{2021 -- 2026}
+\cvbullets
+  \item Distilled Lisbon-wide mobile-network data (3,743 cells) into linear-time descriptors of predictability, trends, and seasonality; results validated with Lisbon City Council and Vodafone.
+  \item Developed methods that mine the residuals of multivariate time series, explaining up to 50\% of the variance conventional models discard as noise.
+  \item Built and released \texttt{msig} (PyPI) to assess the statistical significance of multivariate patterns, exposing up to 60\% false positives in state-of-the-art discovery methods.
+  \item Introduced biclustering to smart-meter water-consumption analysis (2,170 households), uncovering local, statistically significant patterns that clustering cannot retrieve.
+  \item Formalized the next-motif prediction task, forecasting when patterns of interest recur using neural sequence models over recurrence dynamics and precursor signals.
+\end{itemize}
 
-\textsc{2022 --} & \textbf{Teaching Assistant} at \textsc{IST, University of Lisbon} \\
-\textsc{2024} & 
-\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt, partopsep=0pt]
-  \item Invited TA delivering 140+ hours on Information Retrieval (Python) and Database Systems (SQL) to 300+ students; 4.5/5 average rating across three semesters.
-\end{itemize} \\
-& \\[-6pt]
+\medskip
+\textbf{Teaching Assistant} at \textsc{NOVA IMS, IST \& FCUL} \entrydates{2021 -- Present}
+\cvbullets
+  \item Teaching Machine Learning (NOVA IMS, 2026); previously Information Retrieval (Python) at IST and Database Systems (SQL) at IST and FCUL, delivering 140+ hours to 300+ students with a 4.5/5 average rating.
+\end{itemize}
 
-\end{tabularx}
-
-
-
-%Section: Education
-\vspace{-0.1cm}
+%--------------------EDUCATION-------------
 \section{Education}
-\begin{tabular}{rl}
-\textsc{2021 -- 2026} & \textbf{PhD in Computer Science} \\
-& \textit{Faculty of Sciences University of Lisbon}, Portugal \\[1ex]
 
-\textsc{2018 -- 2020} & \textbf{MSc in Data Science} \\
-& \textit{Faculty of Sciences, University of Lisbon}, Portugal \\
-& \normalsize \textsc{GPA}: 18 / 20 , \textsc{Thesis}: 19/20\\[1ex]
+\textbf{PhD in Computer Science} \entrydates{2021 -- 2026}
+\textit{Faculty of Sciences, University of Lisbon}, Portugal. Thesis submitted; defense scheduled October 2026
 
+\medskip
+\textbf{MSc in Data Science} \entrydates{2018 -- 2020}
+\textit{Faculty of Sciences, University of Lisbon}, Portugal. \textsc{GPA}: 18/20, \textsc{Thesis}: 19/20
 
+\medskip
+\textbf{BSc in Informatics Engineering} \entrydates{2015 -- 2018}
+\textit{Faculty of Sciences, University of Lisbon}, Portugal. \textsc{GPA}: 16/20
 
-%\textsc{2015 - 2018} & \textbf{BSc. in Informatics Engineering} \\
-%& \textit{Faculty of Sciences, University of Lisbon}, Portugal \\
-%& \normalsize \textsc{GPA}: 16 / 20  \\[1ex]
-
-
-\end{tabular}
-
-
+%--------------------SKILLS-------------
+\newpage % break here so Technical Skills doesn't strand its header on page 1
 \section{Technical Skills}
 
-\textbf{Languages \& Core:} Python · SQL · Git · LaTeX
+\textbf{Programming:} Python · SQL · Git
 
 \textbf{ML / Deep Learning:} PyTorch · Scikit-learn · Optuna · Pandas · NumPy
 
-\textbf{Applied AI:} Surrogate Modeling · Multi-Objective Optimization · Time-Series Modeling · Uncertainty Quantification
+% no hyphenation here so ATS keyword matching sees each term whole
+{\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2em
+\textbf{Applied AI:} Surrogate Modeling · Multi-Objective Optimization · Time-Series Modeling · Uncertainty Quantification · Statistical Hypothesis Testing\par}
 
 \textbf{LLM \& Agents:} OpenAI SDK · Tool Use · Structured Outputs · Orchestration
 
-\textbf{Engineering \& MLOps:} FastAPI · Pydantic · Docker · CI/CD (GitHub Actions) · MLflow · Async Pipelines
+\textbf{Engineering \& MLOps:} AWS · Azure · Docker · FastAPI · Pydantic · CI/CD (GitHub Actions) · MLflow
 
+%--------------------LANGUAGES-------------
+\section{Languages}
 
+Portuguese (native) \enspace·\enspace English (fluent) \enspace·\enspace Spanish (intermediate)
+
+%--------------------PUBLICATIONS-------------
 \section{Publications}
 
-\begin{tabularx}{\linewidth}{r|X}
+{\small\textbf{On Why and How Statistical Significance Criteria Can Guide Multivariate Time Series Motif Analysis}} \entrydates{2026}
+\href{https://doi.org/10.1016/j.patrec.2026.04.020}{\textit{Pattern Recognition Letters}} \enspace|\enspace \href{https://pypi.org/project/msig/}{\texttt{PyPI: msig}} \enspace|\enspace \href{https://github.com/MiguelGarcaoSilva/msig}{\texttt{GitHub}}
 
-\textsc{2026} & {\small\textbf{On Why and How Statistical Significance Criteria Can Guide Multivariate Time Series Motif Analysis}} \\
- & \href{https://doi.org/10.1016/j.patrec.2026.04.020}{\textit{Pattern Recognition Letters}} \enspace | \enspace \href{https://pypi.org/project/msig/}{\texttt{PyPI: msig}} \enspace | \enspace \href{https://github.com/MiguelGarcaoSilva/msig}{\texttt{GitHub}} \\[6pt]
+\medskip
+{\small\textbf{Cutting through the noise: Explaining residuals in multivariate time series with motif analysis}} \entrydates{2025}
+\href{https://www.sciencedirect.com/science/article/pii/S0031320325005606\#sec5}{\textit{Pattern Recognition}} \enspace|\enspace \href{https://github.com/MiguelGarcaoSilva/motifsinresidual}{\texttt{GitHub}}
 
-\textsc{2025} & {\small\textbf{Cutting through the noise: Explaining residuals in multivariate time series with motif analysis}} \\
- & \href{https://www.sciencedirect.com/science/article/pii/S0031320325005606\#sec5}{\textit{Pattern Recognition}} \enspace | \enspace \href{https://github.com/MiguelGarcaoSilva/motifsinresidual}{\texttt{GitHub}} \\[6pt]
+\medskip
+{\small\textbf{The Next Motif: Tapping into Recurrence Dynamics and Precursor Signals to Forecast Events of Interest}} \entrydates{2025}
+\href{https://link.springer.com/chapter/10.1007/978-3-032-15535-1_2}{\textit{Springer (book chapter)}} \enspace|\enspace \href{https://github.com/MiguelGarcaoSilva/motifpred}{\texttt{GitHub}}
 
-\textsc{2025} & {\small\textbf{The Next Motif: Tapping into Recurrence Dynamics and Precursor Signals to Forecast Events of Interest}} \\
- & \href{https://link.springer.com/chapter/10.1007/978-3-032-15535-1_2}{\textit{Springer (book chapter)}} \enspace | \enspace \href{https://github.com/MiguelGarcaoSilva/motifpred}{\texttt{GitHub}} \\[6pt]
+\medskip
+{\small\textbf{A Comprehensive Survey on Biclustering-based Collaborative Filtering}} \entrydates{2024}
+\href{https://doi.org/10.1145/3674723}{\textit{ACM Computing Surveys}}
 
-\textsc{2024} & {\small\textbf{A Comprehensive Survey on Biclustering-based Collaborative Filtering}} \\
- & \href{https://doi.org/10.1145/3674723}{\textit{ACM Computing Surveys}} \\[6pt]
+\medskip
+{\small\textbf{Actionable descriptors of spatiotemporal urban dynamics from large-scale mobile data}} \entrydates{2024}
+\href{https://journals.sagepub.com/doi/full/10.1177/23998083231219048}{\textit{Environment and Planning B}} \enspace|\enspace \href{https://github.com/MiguelGarcaoSilva/cml_synthetic_demo}{\texttt{GitHub}}
 
-\textsc{2024} & {\small\textbf{Actionable descriptors of spatiotemporal urban dynamics from large-scale mobile data}} \\
- & \href{https://journals.sagepub.com/doi/full/10.1177/23998083231219048}{\textit{Environment and Planning B}} \enspace | \enspace \href{https://github.com/MiguelGarcaoSilva/cml_synthetic_demo}{\texttt{GitHub}} \\[6pt]
-
-\textsc{2022} & {\small\textbf{Water consumption pattern analysis using biclustering: When, why and how}} \\
- & \href{https://www.mdpi.com/2073-4441/14/12/1954}{\textit{MDPI Water}} \\
-
-\end{tabularx}
-  
-
-
-
-
-% \end{tabularx} 
-
-
-
-
-%\begin{multicols}{1}
-
-%  \section{Teaching Experience}
-  % \begin{tabular}{lr}
-%    \begin{itemize}[noitemsep,topsep=0pt]
-%      \item Information Processing and Retrieval
-%      \item Databases
-%      \item Data and Information Systems Management
-%      \item OutSystems Development
-%    \end{itemize}
-
-  %  \end{tabular}
-    % TODO: add when appropriate
-    % supervised 13 students, including 2 junior PhD students and 4 master theses.     
-  
- % \columnbreak
-  
-  %Section: Technical Skills
-  % \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
-  %\section{Software Skills}
-  %\begin{tabularx}{\linewidth}{@{}rX@{}}
-  %\textsc{Languages:}  & Python,, Java, Mathematica, R  \\
-  %\textsc{Frameworks:} & PyTorch, Keras, Tensorflow, Pandas, Scikit-learn, %NumPy, CVX, CVXPY/CVXOPT, Abaqus \\
-  %\textsc{Misc:} & Unix, Git, Conda, Colab, Tmux, Pueue 
-  %\end{tabularx}
-%\end{multicols}
-
-
-%Section: Publications
-%\nocite{*}
-% \defbibnote{mynote}{$^*$ indicates equal contributions}
-%\printbibliography[heading=bibintoc]
-
-
-%Section: Extracurricular Activities
-%\section{Research Projects}
-%\bgroup
-%\def\arraystretch{1.25}
-%\begin{tabular}{rl}
-
-%\textsc{2023} & Attended Cambridge Ellis Unit Summer School on Probabilistic Machine Learning \\
-%\textsc{2022-} & Co-organizer of \href{https://deeplearningpt.github.io/}{Deep Learning Sessiong Portugal} \\
-%\textsc{2021} & Attended Lisbon Machine Learning Summer School \\
-%\textsc{2009-21} & Competitive football player (national level) \\
-%\textsc{2015} & National finalist in Biology Olympiad 
-% \textsc{2019-20} & Football Team Representative in IST Students Association \\
-% \textsc{2016-18} & Collaborator and Head of Academic and Cultural Section in IST Biomedical Students Association \\
-% \textsc{2015} & European Youth Parliament Portugal - National Finalist \\
-% \textsc{2009-16} & Playing in the National Football Division \\
-% \textsc{2012-17} & Voluntering in the Food Bank
-%\end{tabular}
-%\egroup
-
-
-
-\begin{comment}
-    
-\begin{multicols}{2}
-% Section: Languages
-\section{Languages}
-\begin{tabular}{lll}
- Portuguese & English & Spanish 
-\end{tabular}
-
-\columnbreak
-
-\section{Personal Interests}
-\begin{tabular}{llll}
- Athletics & Football & Financial literacy & Chess
-\end{tabular}
-
-\end{multicols}
-\end{comment}
-
+\medskip
+{\small\textbf{Water consumption pattern analysis using biclustering: When, why and how}} \entrydates{2022}
+\href{https://www.mdpi.com/2073-4441/14/12/1954}{\textit{MDPI Water}}
 
 \end{document}
