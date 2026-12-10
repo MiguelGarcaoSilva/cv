@@ -75,7 +75,7 @@
 
 % Default: Applied/ML Scientist positioning.
 % For DS-heavy postings, swap in the variant below and mirror the posting's keywords.
-Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take hard modeling problems from formulation to production, most recently an AI pipeline that cut a manufacturer's 16-week, €10k design cycle to 1 day. Background in time-series modeling, pattern discovery, and interpretable ML, with first-author publications in Q1 journals.
+Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take hard modeling problems from formulation to production, most recently an AI pipeline that cut a manufacturer's 16-week, €10k design cycle to 1 day. Background in time-series modeling, pattern discovery, recommender systems and LLM agents, with an emphasis on rigorous, measurable evaluation; first-author Q1 publications.
 
 % DS variant:
 % Applied AI Scientist at DareData Engineering; PhD in Computer Science. I turn large, messy datasets into deployed models and actionable insight, most recently an AI pipeline that cut a manufacturer's 16-week, €10k design cycle to 1 day. Background in time-series modeling, statistical hypothesis testing, and interpretable ML, with first-author publications in Q1 journals.
@@ -85,11 +85,11 @@ Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take ha
 
 \textbf{Applied AI Scientist} at \textsc{DareData Engineering} \entrydates{2025 -- Present}
 \cvbullets
-  \item Co-led the design of a production AI pipeline that automates custom cable design for a global automotive cable manufacturer, replacing a 16-week / $\sim$€10k physical prototype-and-lab cycle with a 1-day / $\sim$€1.8k software workflow ($\sim$80$\times$ faster, 5--10$\times$ cheaper per RFP).
-  \item Formulated the surrogate-modeling layer: a Graph Neural Network with calibrated uncertainty, trained on multiphysics simulation history, turning hours of physics solves into millisecond inference.
-  \item Designed the multi-objective constrained optimization over a mixed continuous/discrete design space (material $\times$ geometry $\times$ stack), balancing cost and performance under regulatory and manufacturability constraints; the surrogate acts as a fast oracle so only top candidates reach costly FEM validation.
-  \item Designed the agent architecture for the LLM engineer assistant (OpenAI SDK), with specialist agents for generation, simulation, optimization, and proposal writing, letting engineers drive the full pipeline in natural language.
-  \item Member of DareData's research team, prototyping improvements that ship back into client projects.
+  \item Co-led a team of 4 engineers designing a production AI pipeline that automates custom cable design for a global automotive cable manufacturer, replacing a 16-week / $\sim$€10k physical prototype-and-lab cycle with a 1-day / $\sim$€1.8k software workflow ($\sim$80$\times$ faster, 5--10$\times$ cheaper per RFP).
+  \item Designed and built the platform's LLM engineering assistant (OpenAI Agents SDK, Azure OpenAI): a tool-calling agent over 47 tools (catalog search, surrogate prediction, FEM simulation) with server-side guardrails, human-in-the-loop gates, and an evaluation harness benchmarking models and prompts.
+  \item Formulated the surrogate and optimization layers: a GNN with calibrated uncertainty trained on multiphysics simulations (hours of physics solves $\to$ milliseconds), used as a fast oracle in multi-objective constrained optimization over a mixed design space, so only top candidates reach costly FEM validation.
+  \item Designing and teaching a hands-on course for $\sim$100 software engineers on best practices for agentic software development in a highly regulated, safety-critical industry (avionics, DO-178C).
+  \item R\&D team member: technology scouting and literature reviews on emerging AI methods, delivered as internal knowledge-sharing sessions and input to client proposals.
 \end{itemize}
 
 \smallskip
@@ -105,14 +105,14 @@ Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take ha
 \smallskip
 \textbf{Teaching Assistant} at \textsc{IST, NOVA IMS \& FCUL} \entrydates{2021 -- Present}
 \cvbullets
-  \item Teaching Machine Learning (NOVA IMS, 2026); previously Information Retrieval (Python) at IST and Database Systems (SQL) at IST and FCUL, delivering 140+ hours to 300+ students with a 4.5/5 average rating.
+  \item Machine Learning at NOVA IMS from 2027; previously Information Retrieval (Python) at IST and Database Systems (SQL) at IST and FCUL, delivering 140+ hours to 300+ students with a 4.5/5 average rating.
 \end{itemize}
 
 %--------------------EDUCATION-------------
 \section{Education}
 
-\textbf{PhD in Computer Science} \entrydates{2021 -- 2026}
-\textit{Faculty of Sciences, University of Lisbon}, Portugal. Thesis submitted; defense scheduled October 2026
+\textbf{PhD in Computer Science} \entrydates{2021 -- 2027}
+\textit{Faculty of Sciences, University of Lisbon}, Portugal.
 
 \smallskip
 \textbf{MSc in Data Science} \entrydates{2018 -- 2020}
@@ -134,7 +134,7 @@ Applied AI Scientist at DareData Engineering; PhD in Computer Science. I take ha
 {\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2em
 \textbf{Applied AI:} Surrogate Modeling · Multi-Objective Optimization · Time-Series Modeling · Uncertainty Quantification · Statistical Hypothesis Testing\par}
 
-\textbf{LLM \& Agents:} OpenAI SDK · Tool Use · Structured Outputs · Orchestration
+\textbf{LLM \& Agents:} OpenAI Agents SDK · Tool Calling · Prompt \& Context Engineering · Guardrails · Agent Evaluation · Structured Outputs
 
 \textbf{Engineering \& MLOps:} AWS · Azure · Docker · FastAPI · Pydantic · CI/CD (GitHub Actions) · MLflow
 
